@@ -19,7 +19,7 @@ pnpm dev
 
 App disponível em [http://localhost:5173](http://localhost:5173).
 
-Durante o desenvolvimento, requisições para `/api` são redirecionadas via proxy para `VITE_API_URL` (padrão `http://localhost:8000`, configurado em `vite.config.ts`).
+Com `VITE_API_URL` definido, o cliente HTTP chama a API diretamente nessa URL. Sem ele, o proxy de `vite.config.ts` envia `/api` para `http://localhost:8000`.
 
 Build de produção:
 
