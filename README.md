@@ -2,16 +2,9 @@
 
 Plataforma de sustentabilidade para frotas com indicadores de emissões, economia de combustível e eficiência a partir de pagamentos automáticos (Tag) em pedágios e estacionamentos.
 
-## Deploy
+## Credenciais de teste
 
-| Ambiente | URL |
-| :------- | :-- |
-| Front-end | [taggy-ecoscore.vercel.app](https://taggy-ecoscore.vercel.app/) |
-| Back-end (API) | [taggy-ecoscore-api.onrender.com](https://taggy-ecoscore-api.onrender.com/) |
-
-### Credenciais de teste
-
-Usuários de demonstração para validar fluxos por perfil no ambiente de deploy:
+Usuários de demonstração criados pelo seed para validar fluxos por perfil:
 
 | Email | Senha | Role |
 | :---- | :---- | :--- |
@@ -170,8 +163,6 @@ Demonstração em vídeo das user stories implementadas. Pasta completa: [Google
 
 | Área                    | Link                                                                                                        |
 | :---------------------- | :---------------------------------------------------------------------------------------------------------- |
-| Deploy (front)          | [Vercel](https://taggy-ecoscore.vercel.app/)                                                                |
-| Deploy (API)            | [Render](https://taggy-ecoscore-api.onrender.com/)                                                          |
 | Código                  | [GitHub](https://github.com/WillPontes/Taggy-Ecoscore)                                                       |
 | Backlog e Sprints       | [Trello](https://trello.com/b/alfFb7dV/cesar-projetos-2)                                                    |
 | Bugtracker              | [GitHub Issues](https://github.com/WillPontes/Taggy-Ecoscore/issues)                                        |
