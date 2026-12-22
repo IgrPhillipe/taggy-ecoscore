@@ -10,6 +10,8 @@ API **FastAPI** com **SQLModel**, **asyncpg** e **Alembic** (para migrações fo
 
 ## Como executar
 
+**Atenção:** a API apaga e repovoa o banco apontado por `DATABASE_URL` a cada inicialização, com os dados de `scripts/seed.py`.
+
 ### 1. Configurar variáveis de ambiente
 
 ```bash
@@ -32,12 +34,6 @@ docker compose up --build
 
 O compose define `DATABASE_URL` com host `db` na rede interna; o `.env` fornece as restantes chaves (ex.: `JWT_SECRET`). No arranque, as migrações Alembic correm automaticamente (`uv run alembic upgrade head`).
 
-Para popular `technical_specs` id=1 (após Postgres e API saudáveis):
-
-```bash
-docker compose exec api uv run python scripts/seed_technical_specs.py
-```
-
 Dentro do container use sempre `uv run`. `python` ou `pip` soltos não veem o `.venv` do projeto.
 
 ### 3. Só Postgres no Docker, API local
@@ -50,6 +46,7 @@ No `.env`, defina `DATABASE_URL` com `localhost` e a porta mapeada (padrão `543
 
 ```bash
 uv sync
+uv run alembic upgrade head
 uv run uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
@@ -59,6 +56,7 @@ Garanta um Postgres acessível e configure `DATABASE_URL` no `.env`:
 
 ```bash
 uv sync
+uv run alembic upgrade head
 uv run uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
@@ -118,7 +116,7 @@ O agregador `APIRouter` principal está em `src/routes/__init__.py`; routers por
 3. **`routes/`** — Crie um `APIRouter` com os endpoints; injete `AsyncSession` com `Depends(get_session)` (quando existir dependência de sessão no router) e chame o service.
 4. **Registo** — Inclua o novo router em `src/routes/__init__.py` com `router.include_router(...)`.
 
-No arranque, `create_db_and_tables()` cria tabelas em modo desenvolvimento; para produção prefira **migrações Alembic** em vez de `create_all` implícito.
+A API não cria tabelas no arranque: aplique as **migrações Alembic** antes de a iniciar.
 
 ## Documentação
 
