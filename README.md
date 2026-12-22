@@ -1,6 +1,6 @@
-# Projeto Taggy
+# Taggy Ecoscore
 
-O _Taggy_ é uma solução de pagamento automático (Tag) que vai além da conveniência. Nosso objetivo é transformar cada passagem por pedágios e estacionamentos em dados acionáveis de sustentabilidade (ESG), economia de combustível e eficiência operacional.
+Plataforma de sustentabilidade para frotas com indicadores de emissões, economia de combustível e eficiência a partir de pagamentos automáticos em pedágios e estacionamentos.
 
 ## Deploy
 
@@ -24,74 +24,46 @@ Usuários de demonstração para validar fluxos por perfil no ambiente de deploy
 
 ---
 
-## Executando localmente
+## Funcionalidades
 
-### Requisitos
+- Painel de emissões de CO₂e e economia de combustível
+- Gestão de organizações, frotas, veículos e motoristas
+- Auditoria de passagens em pedágios e estacionamentos
+- Relatórios em Excel
+- Calculadora pública de impacto por placa
+- Notificações de passagens em tempo real
 
-| Componente | Versão |
-| :--------- | :----- |
-| Node.js    | 20+    |
-| pnpm       | latest |
-| Python     | 3.12+  |
-| [uv](https://docs.astral.sh/uv/) | latest |
-| Docker     | opcional (recomendado para Postgres + API) |
+## Tecnologias
 
-### Passo a passo
+- **Frontend:** React 19, Vite 6, TanStack Router, TanStack Query, Tailwind CSS 4
+- **Backend:** Python 3, FastAPI, SQLModel, Alembic
+- **Database:** PostgreSQL 16
+- **Testing:** pytest
+- **Tooling:** TypeScript 5, Ruff, uv, pnpm
+- **Infra:** Docker, Vercel, Render
 
-**1. Back-end (API + Postgres)**
+## Como Rodar
 
-```bash
-cd app/back
-cp .env.example .env
-docker compose up --build
-```
-
-A API sobe em [http://localhost:8000](http://localhost:8000) e o Swagger em [http://localhost:8000/docs](http://localhost:8000/docs). As migrações Alembic rodam automaticamente no arranque.
-
-Alternativa sem Docker na API: subir só o Postgres com `docker compose up db` e executar `uv sync && uv run uvicorn src.main:app --reload --host 0.0.0.0 --port 8000`.
-
-**2. Front-end**
-
-Em outro terminal:
+Requer Node.js 20+, pnpm e Docker.
 
 ```bash
+git clone https://github.com/WillPontes/Taggy-Ecoscore.git
+cd Taggy-Ecoscore
+cp app/back/.env.example app/back/.env
+cp app/front/.env.example app/front/.env
+docker compose -f app/back/docker-compose.yml up --build -d
 cd app/front
-cp .env.example .env
 pnpm install
 pnpm dev
 ```
 
-App em [http://localhost:5173](http://localhost:5173). Requisições para `/api` são redirecionadas via proxy para a API local.
+**Atenção:** a API apaga e repovoa o banco a cada inicialização.
 
-Documentação detalhada: [app/back/README.md](app/back/README.md) · [app/front/README.md](app/front/README.md)
+App: `http://localhost:5173`. API: `http://localhost:8000`. Swagger: `http://localhost:8000/docs`.
 
-### Variáveis de ambiente
+Variáveis: [app/back/.env.example](app/back/.env.example) · [app/front/.env.example](app/front/.env.example).
 
-Copie `.env.example` para `.env` em cada pasta (`app/back` e `app/front`) e ajuste conforme necessário.
-
-#### Back-end (`app/back/.env`)
-
-| Variável | Obrigatória | Descrição |
-| :------- | :---------- | :-------- |
-| `DATABASE_URL` | Sim | URL PostgreSQL (`postgresql+asyncpg://...`). URLs `postgresql://` do Render são normalizadas automaticamente. |
-| `JWT_SECRET` | Sim | Segredo HS256 para emissão e validação de tokens JWT. |
-| `API_PORT` | Não | Porta exposta da API no Docker (padrão: `8000`). |
-| `POSTGRES_USER` | Docker | Utilizador do Postgres no `docker compose` (ex.: `postgres`). |
-| `POSTGRES_PASSWORD` | Docker | Password do Postgres no `docker compose`. |
-| `POSTGRES_DB` | Docker | Nome da base de dados (ex.: `taggy`). |
-| `POSTGRES_PORT` | Não | Porta mapeada do Postgres (padrão: `5432`). |
-| `GOOGLE_CREDENTIALS_JSON` | Não | JSON da service account Google Cloud (uma linha) para sync ANP via BigQuery. Sem ela, use `gcloud auth application-default login`. |
-| `MCTI_EMISSION_FACTORS_URL` | Não | Fonte dos fatores de emissão MCTI — ficheiro local (`file://...`) ou URL HTTP. |
-| `APIBRASIL_TOKEN` | Não | Token Bearer da [apibrasil.io](https://app.apibrasil.io) para lookup placa → veículo (DETRAN + FIPE). |
-| `MAPBOX_ACCESS_TOKEN` | Não | Token Mapbox para rotas e geocoding no back-end. |
-
-#### Front-end (`app/front/.env`)
-
-| Variável | Obrigatória | Descrição |
-| :------- | :---------- | :-------- |
-| `VITE_API_URL` | Não | URL base da API (padrão: `http://localhost:8000`). Usada pelo proxy de dev e pelo cliente HTTP. |
-| `VITE_MAPBOX_ACCESS_TOKEN` | Não | Token Mapbox para mapas, geocoding e sugestões de endereço. Sem ele, componentes de mapa exibem aviso. |
-| `VITE_STORAGE_SECRET` | Não | Segredo para criptografar dados sensíveis no `localStorage`. Sem ele, o storage funciona sem criptografia. |
+API sem Docker e descrição das variáveis: [app/back/README.md](app/back/README.md) · [app/front/README.md](app/front/README.md).
 
 ---
 
@@ -194,13 +166,13 @@ Demonstração em vídeo das user stories implementadas. Pasta completa: [Google
 
 ---
 
-## Links importantes
+## Links
 
 | Área                    | Link                                                                                                        |
 | :---------------------- | :---------------------------------------------------------------------------------------------------------- |
 | Deploy (front)          | [Vercel](https://taggy-ecoscore.vercel.app/)                                                                |
 | Deploy (API)            | [Render](https://taggy-ecoscore-api.onrender.com/)                                                          |
-| Código                  | [GitHub](https://github.com/WillPontes/FDS-Projetos2)                                                       |
+| Código                  | [GitHub](https://github.com/WillPontes/Taggy-Ecoscore)                                                       |
 | Backlog e Sprints       | [Trello](https://trello.com/b/alfFb7dV/cesar-projetos-2)                                                    |
 | Bugtracker              | [GitHub Issues](https://github.com/WillPontes/Taggy-Ecoscore/issues)                                        |
 | Wireframes              | [Figma](https://www.figma.com/design/ME63dOBQJ943GhMTh00W4g/Wireframe?node-id=0-1&p=f&t=KS4WtIegdrdhUasH-0) |
