@@ -1,6 +1,6 @@
 # Taggy Ecoscore
 
-Plataforma de sustentabilidade para frotas com indicadores de emissões, economia de combustível e eficiência a partir de pagamentos automáticos em pedágios e estacionamentos.
+Plataforma de sustentabilidade para frotas com indicadores de emissões, economia de combustível e eficiência a partir de pagamentos automáticos (Tag) em pedágios e estacionamentos.
 
 ## Deploy
 

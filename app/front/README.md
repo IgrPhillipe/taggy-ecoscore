@@ -34,7 +34,7 @@ Copie `.env.example` para `.env` e ajuste:
 
 | Variável | Obrigatória | Descrição |
 | :------- | :---------- | :-------- |
-| `VITE_API_URL` | Não | URL base da API (padrão: `http://localhost:8000`). Usada pelo proxy de dev e pelo cliente HTTP. |
+| `VITE_API_URL` | Não | URL base da API. Sem ela, o cliente usa o proxy de dev, que aponta para `http://localhost:8000`. |
 | `VITE_MAPBOX_ACCESS_TOKEN` | Não | Token Mapbox para mapas, geocoding e sugestões de endereço. Obtenha em [mapbox.com](https://account.mapbox.com/access-tokens/). Sem ele, componentes de mapa exibem aviso. |
 | `VITE_STORAGE_SECRET` | Não | Segredo para criptografar dados sensíveis no `localStorage`. Sem ele, o storage funciona sem criptografia (aviso no console). |
 

@@ -10,6 +10,8 @@ API **FastAPI** com **SQLModel**, **asyncpg** e **Alembic** (para migrações fo
 
 ## Como executar
 
+**Atenção:** a API apaga e repovoa o banco apontado por `DATABASE_URL` a cada inicialização, com os dados de `scripts/seed.py`.
+
 ### 1. Configurar variáveis de ambiente
 
 ```bash
@@ -31,8 +33,6 @@ docker compose up --build
 - Swagger: [http://localhost:8000/docs](http://localhost:8000/docs)
 
 O compose define `DATABASE_URL` com host `db` na rede interna; o `.env` fornece as restantes chaves (ex.: `JWT_SECRET`). No arranque, as migrações Alembic correm automaticamente (`uv run alembic upgrade head`).
-
-**Atenção:** a API apaga e repovoa o banco apontado por `DATABASE_URL` a cada inicialização, com os dados de `scripts/seed.py`.
 
 Dentro do container use sempre `uv run`. `python` ou `pip` soltos não veem o `.venv` do projeto.
 
