@@ -54,9 +54,9 @@ pnpm dev
 
 App: `http://localhost:5173`. API: `http://localhost:8000`. Swagger: `http://localhost:8000/docs`.
 
-Variáveis: [app/back/.env.example](app/back/.env.example) · [app/front/.env.example](app/front/.env.example).
+Variáveis: [app/back/.env.example](app/back/.env.example) e [app/front/.env.example](app/front/.env.example).
 
-API sem Docker e descrição das variáveis: [app/back/README.md](app/back/README.md) · [app/front/README.md](app/front/README.md).
+API sem Docker e descrição das variáveis: [app/back/README.md](app/back/README.md) e [app/front/README.md](app/front/README.md).
 
 ---
 
@@ -89,7 +89,10 @@ O projeto está dividido em 5 pilares estratégicos:
 
 ## User Stories
 
-Detalhes de **Card / Conversation / Confirmation (CCC)**, épicos e cartões no Trello: **[docs/produto/user-stories.md](docs/produto/user-stories.md)** · Quadro [cesar-projetos-2](https://trello.com/b/alfFb7dV/cesar-projetos-2) · Diagramas em [`docs/diagramas/specs/`](docs/diagramas/specs/) (PlantUML e draw.io) · Exportações PNG em [`docs/diagramas/`](docs/diagramas/) (US01–US11)
+- Detalhes de **Card / Conversation / Confirmation (CCC)**, épicos e cartões no Trello: **[docs/produto/user-stories.md](docs/produto/user-stories.md)**
+- Quadro [cesar-projetos-2](https://trello.com/b/alfFb7dV/cesar-projetos-2)
+- Diagramas em [`docs/diagramas/specs/`](docs/diagramas/specs/) (PlantUML e draw.io)
+- Exportações PNG em [`docs/diagramas/`](docs/diagramas/) (US01–US11)
 
 ## Screencast do protótipo
 
@@ -101,7 +104,9 @@ Detalhes de **Card / Conversation / Confirmation (CCC)**, épicos e cartões no 
 
 ## Diagramas de atividades
 
-Fluxos US01–US11 em [`docs/diagramas/specs/`](docs/diagramas/specs/) · PNG exportados em [`docs/diagramas/`](docs/diagramas/) · [Visão agregada no Google Drive](https://drive.google.com/file/d/1XGv4y-BJ-yUia8EKnrTdb78NESRhesFB/view?usp=drive_link)
+- Fluxos US01–US11 em [`docs/diagramas/specs/`](docs/diagramas/specs/)
+- PNG exportados em [`docs/diagramas/`](docs/diagramas/)
+- [Visão agregada no Google Drive](https://drive.google.com/file/d/1XGv4y-BJ-yUia8EKnrTdb78NESRhesFB/view?usp=drive_link)
 
 ---
 
